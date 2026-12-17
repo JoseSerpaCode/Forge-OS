@@ -1043,7 +1043,8 @@
       padding-top: 24px;
       border-top: 1px solid var(--border);
     }
-    .hero-foot > p { font-size: var(--t-16); line-height: 1.6; color: var(--muted); max-width: 54ch; }
+    .hero-foot > p, .hero-what p { font-size: var(--t-16); line-height: 1.6; color: var(--muted); max-width: 54ch; }
+    .hero-what h2 { font-size: var(--t-14); font-weight: 700; color: var(--text); margin-bottom: 6px; }
     .hero-cta { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
     .hero-cta .actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-lg { height: 44px; padding: 0 22px; font-size: var(--t-14); }

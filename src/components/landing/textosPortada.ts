@@ -49,7 +49,8 @@ const es = {
   hero: {
     l1: 'Tablero,', l2: 'notas', l3: 'y archivos', l4: 'en un servidor tuyo.',
     col: 'En curso', nota: 'Arquitectura general', archivo: 'factura.pdf',
-    texto: 'Un tablero con sprints si los quieres, notas por bloques, tablas editables y archivos en tu Drive. Todo en un proceso de Node y un archivo de SQLite. Software libre, sin cuotas por persona.',
+    queEs: '¿Qué es?',
+    texto: 'Un espacio de trabajo propio que reúne tareas, apuntes, tablas y archivos en un mismo lugar, pensado para equipos pequeños y proyectos personales sin cuotas por usuario.',
     probar: 'Probar sin cuenta',
     instalar: 'Instalarlo',
     aviso: 'Crea un espacio temporal que dura 30 días. Si luego te registras, te lo llevas.',
@@ -191,7 +192,8 @@ const en: Textos = {
   hero: {
     l1: 'Board,', l2: 'notes', l3: 'and files', l4: 'on a server of yours.',
     col: 'In progress', nota: 'System overview', archivo: 'invoice.pdf',
-    texto: 'A board with sprints if you want them, block notes, editable tables, and files that live in your Drive. All of it in one Node process and one SQLite file. Free software, no per-seat fees.',
+    queEs: 'What is it?',
+    texto: 'A self-hosted workspace that keeps tasks, notes, tables, and files in one place for small teams and personal projects, with no per-seat fees.',
     probar: 'Try it without an account',
     instalar: 'Install it',
     aviso: 'Creates a temporary workspace that lasts 30 days. If you sign up later, you keep it.',
