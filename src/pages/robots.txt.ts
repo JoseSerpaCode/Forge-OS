@@ -21,6 +21,8 @@ export const GET: APIRoute = ({ site, url }) => {
 User-agent: *
 Allow: /$
 Allow: /es$
+Allow: /docs$
+Allow: /es/docs$
 Allow: /login$
 Allow: /register$
 

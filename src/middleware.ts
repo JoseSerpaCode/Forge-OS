@@ -15,7 +15,7 @@ iniciarRecordatorios();
 function resolveLang(context: Parameters<Parameters<typeof defineMiddleware>[0]>[0]): 'es' | 'en' {
   // La portada en español tiene dirección propia, para que un buscador (que no
   // manda cookie ni idioma) pueda indexarla: ahí no se negocia.
-  if (context.url.pathname === '/es') return 'es';
+  if (context.url.pathname === '/es' || context.url.pathname.startsWith('/es/')) return 'es';
   const cookie = context.cookies.get('forge_lang')?.value;
   if (cookie === 'es' || cookie === 'en') return cookie;
   const accept = context.request.headers.get('accept-language') || '';
@@ -40,6 +40,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const PUBLIC_ROUTES = new Set([
     '/',
     '/es',
+    '/docs',
+    '/es/docs',
     '/welcome',
     // Los dos archivos que un buscador pide antes que ninguna página. Sin
     // ellos aquí, el middleware los redirigía y Google recibía un 302 en vez

@@ -1,4 +1,5 @@
 ---
+import pkg from '../../package.json';
 import '../styles/themes.css';
 
 interface Props {
@@ -15,7 +16,7 @@ interface Props {
 const { title, description, canonicalPath, noindex = false, alternates = [] } = Astro.props;
 const metaDesc =
   description ||
-  'Forge OS — Kanban, knowledge base and dynamic databases in one self-hosted workspace. One Node process over a single SQLite file.';
+  'Forge OS — Kanban, block notes, dynamic tables and Drive files in one self-hosted workspace. One Node process over a single SQLite file.';
 
 // Igual que en MainLayout: la canónica se construye sobre `Astro.site`, no
 // sobre `Astro.url`, para que no dependa de que la cadena de proxies esté bien
@@ -39,23 +40,42 @@ const ogImage = Astro.site
  * resultado más vistoso y es exactamente por lo que Google penaliza.
  */
 const siteBase = (Astro.site ?? new URL(Astro.url.origin)).href.replace(/\/$/, '');
+const isEs = Astro.locals.lang === 'es';
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Forge OS',
   url: siteBase,
+  inLanguage: isEs ? 'es' : 'en',
+  softwareVersion: pkg.version,
   applicationCategory: 'BusinessApplication',
   applicationSubCategory: 'Project Management',
   operatingSystem: 'Linux, macOS, Windows',
   description: metaDesc,
   image: ogImage,
   license: 'https://opensource.org/licenses/MIT',
+  isAccessibleForFree: true,
   offers: {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'USD',
   },
-  softwareHelp: 'https://github.com/JoseSerpaCode/Forge-OS#readme',
+  featureList: isEs
+    ? [
+        'Tablero Kanban con sprints opcionales y alta rápida',
+        'Editor de notas por bloques con menciones',
+        'Tablas dinámicas con importación CSV y Excel',
+        'Subida directa de archivos a Google Drive',
+        'Cronómetro en servidor y métricas de sprint',
+      ]
+    : [
+        'Kanban board with optional sprints and quick add',
+        'Block-based notes editor with mentions',
+        'Dynamic tables with CSV and Excel import',
+        'Browser-direct file uploads to Google Drive',
+        'Server-side task timer and sprint metrics',
+      ],
+  softwareHelp: `${siteBase}${isEs ? '/es/docs' : '/docs'}`,
   codeRepository: 'https://github.com/JoseSerpaCode/Forge-OS',
 };
 import HeadMarca from '../components/brand/HeadMarca.astro';

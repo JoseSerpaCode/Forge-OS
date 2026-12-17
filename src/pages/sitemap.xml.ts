@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { ALTERNATIVAS_PORTADA } from '../components/landing/textosPortada';
+import { ALTERNATIVAS_DOCS } from '../components/landing/textosDocs';
 
 /**
  * Sitemap de las páginas públicas.
@@ -18,6 +19,8 @@ type Entry = { path: string; changefreq: string; priority: string };
 const PAGES: Entry[] = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/es', changefreq: 'weekly', priority: '1.0' },
+  { path: '/docs', changefreq: 'monthly', priority: '0.8' },
+  { path: '/es/docs', changefreq: 'monthly', priority: '0.8' },
   { path: '/login', changefreq: 'monthly', priority: '0.3' },
   { path: '/register', changefreq: 'monthly', priority: '0.5' },
 ];
@@ -29,15 +32,19 @@ const PAGES: Entry[] = [
  */
 export const GET: APIRoute = ({ site, url }) => {
   const base = (site ?? new URL(url.origin)).href.replace(/\/$/, '');
+  const formatAlternates = (list: Array<{ hreflang: string; path: string }>) =>
+    list.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${base}${a.path}"/>`).join('\n');
   const portada = new Set(ALTERNATIVAS_PORTADA.map((a) => a.path));
-  const alternativas = ALTERNATIVAS_PORTADA.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${base}${a.path}"/>`).join('\n');
+  const docs = new Set(ALTERNATIVAS_DOCS.map((a) => a.path));
+  const altPortada = formatAlternates(ALTERNATIVAS_PORTADA);
+  const altDocs = formatAlternates(ALTERNATIVAS_DOCS);
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${PAGES.map(
   (p) => `  <url>
     <loc>${base}${p.path}</loc>
-${portada.has(p.path) ? `${alternativas}\n` : ''}    <changefreq>${p.changefreq}</changefreq>
+${portada.has(p.path) ? `${altPortada}\n` : ''}${docs.has(p.path) ? `${altDocs}\n` : ''}    <changefreq>${p.changefreq}</changefreq>
     <priority>${p.priority}</priority>
   </url>`
 ).join('\n')}

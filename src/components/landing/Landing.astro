@@ -29,6 +29,7 @@ const isGuest = user?.is_guest === 1;
 
 const REPO = 'https://github.com/JoseSerpaCode/Forge-OS';
 const INSTALAR = `${REPO}/blob/main/deploy/README.md`;
+const DOCS = lang === 'es' ? '/es/docs' : '/docs';
 
 // Las novedades salen del CHANGELOG de verdad, incrustado al compilar.
 const cambios = parseChangelog(raw, 3);
@@ -52,6 +53,8 @@ const ICONO_HECHO = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><p
   <header class="site-head">
     <a href="/" aria-label="Forge OS"><span class="brand"><Fragment set:html={LOGO} /><span class="brand-word">Forge OS</span></span></a>
     <nav>
+      <a class="btn btn-ghost hide-sm" href="#que-hace">{x.nav.queHace}</a>
+      <a class="btn btn-ghost hide-sm" href={DOCS}>{lang === 'es' ? 'Guía' : 'Docs'}</a>
       <a class="btn btn-ghost hide-sm" href="#cambios">{x.nav.cambios}</a>
       <a class="btn btn-ghost hide-sm" href={REPO} target="_blank" rel="noopener noreferrer">{x.nav.codigo}</a>
       <LangSwitch />
@@ -146,14 +149,15 @@ const ICONO_HECHO = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><p
       <nav class="qh-index" aria-label={x.queHace.titulo}>
         <a href="#qh-tablero"><b>01</b>{x.queHace.tablero.nombre}</a>
         <a href="#qh-notas"><b>02</b>{x.queHace.notas.nombre}</a>
-        <a href="#qh-archivos"><b>03</b>{x.queHace.archivos.nombre}</a>
-        <a href="#qh-metricas"><b>04</b>{x.queHace.metricas.nombre}</a>
+        <a href="#qh-tablas"><b>03</b>{x.queHace.tablas.nombre}</a>
+        <a href="#qh-archivos"><b>04</b>{x.queHace.archivos.nombre}</a>
+        <a href="#qh-metricas"><b>05</b>{x.queHace.metricas.nombre}</a>
       </nav>
     </header>
 
     <article class="qh-feat" id="qh-tablero">
       <div class="qh-text">
-        <span class="qh-n">01 / 04</span><h3>{x.queHace.tablero.nombre}</h3><p>{x.queHace.tablero.texto}</p>
+        <span class="qh-n">01 / 05</span><h3>{x.queHace.tablero.nombre}</h3><p>{x.queHace.tablero.texto}</p>
         <dl class="qh-facts">{x.queHace.tablero.cifras.map(([n, d]) => <div><dt>{n}</dt><dd>{d}</dd></div>)}</dl>
       </div>
       <div class="qh-stage qh-board" aria-hidden="true">
@@ -187,7 +191,7 @@ const ICONO_HECHO = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><p
 
     <article class="qh-feat" id="qh-notas">
       <div class="qh-text">
-        <span class="qh-n">02 / 04</span><h3>{x.queHace.notas.nombre}</h3><p>{x.queHace.notas.texto}</p>
+        <span class="qh-n">02 / 05</span><h3>{x.queHace.notas.nombre}</h3><p>{x.queHace.notas.texto}</p>
         <dl class="qh-facts">{x.queHace.notas.cifras.map(([n, d]) => <div><dt>{n}</dt><dd>{d}</dd></div>)}</dl>
       </div>
       <div class="qh-stage qh-notes" aria-hidden="true">
@@ -213,9 +217,39 @@ const ICONO_HECHO = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><p
       </div>
     </article>
 
+    <article class="qh-feat" id="qh-tablas">
+      <div class="qh-text">
+        <span class="qh-n">03 / 05</span><h3>{x.queHace.tablas.nombre}</h3><p>{x.queHace.tablas.texto}</p>
+        <dl class="qh-facts">{x.queHace.tablas.cifras.map(([n, d]) => <div><dt>{n}</dt><dd>{d}</dd></div>)}</dl>
+      </div>
+      <div class="qh-stage qh-tables" aria-hidden="true">
+        <div class="panel qh-table-wrap">
+          <div class="qh-table-head">
+            <strong>{x.queHace.tablas.tablaNombre}</strong>
+            <span class="hint">{x.queHace.tablas.importado}</span>
+          </div>
+          <table class="qh-table">
+            <thead>
+              <tr>{x.queHace.tablas.cols.map((c) => <th>{c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {x.queHace.tablas.filas.map(([item, cycle, cost, file]) => (
+                <tr>
+                  <td><b>{item}</b></td>
+                  <td>{cycle}</td>
+                  <td class="num">{cost}</td>
+                  <td><span class="chip" style="--c:var(--accent-text)"><span class="sw"></span>{file}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
     <article class="qh-feat" id="qh-archivos">
       <div class="qh-text">
-        <span class="qh-n">03 / 04</span><h3>{x.queHace.archivos.nombre}</h3><p>{x.queHace.archivos.texto}</p>
+        <span class="qh-n">04 / 05</span><h3>{x.queHace.archivos.nombre}</h3><p>{x.queHace.archivos.texto}</p>
         <dl class="qh-facts">{x.queHace.archivos.cifras.map(([n, d]) => <div><dt>{n}</dt><dd>{d}</dd></div>)}</dl>
       </div>
       <div class="qh-stage qh-files">
@@ -237,10 +271,10 @@ const ICONO_HECHO = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><p
 
     <article class="qh-feat" id="qh-metricas">
       <div class="qh-text">
-        <span class="qh-n">04 / 04</span><h3>{x.queHace.metricas.nombre}</h3><p>{x.queHace.metricas.texto}</p>
+        <span class="qh-n">05 / 05</span><h3>{x.queHace.metricas.nombre}</h3><p>{x.queHace.metricas.texto}</p>
         <dl class="qh-facts">{x.queHace.metricas.cifras.map(([n, d]) => <div><dt>{n}</dt><dd>{d}</dd></div>)}</dl>
       </div>
-      <div class="qh-stage qh-metrics" aria-hidden="true">
+      <div class="qh-stage qh-metrics">
         <div class="qh-top">
           <div class="figures" style="margin:0">
             <div><b class="wide fig">14</b><span class="hint">{x.queHace.metricas.sinCerrar}</span></div>
@@ -253,9 +287,9 @@ const ICONO_HECHO = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><p
           <div class="legend">
             <span><i class="line" style="--c:var(--text)"></i>{x.queHace.metricas.real}</span>
             <span><i class="dash" style="--c:var(--border-strong)"></i>{x.queHace.metricas.ideal}</span>
-            <span style="margin-left:auto"><span class="seg"><button type="button" tabindex="-1" aria-pressed="true">{x.queHace.metricas.grafica}</button><button type="button" tabindex="-1" aria-pressed="false">{x.queHace.metricas.tabla}</button></span></span>
+            <span style="margin-left:auto"><span class="seg" role="group" aria-label={x.queHace.metricas.vista}><button type="button" data-chart-mode="chart" aria-pressed="true">{x.queHace.metricas.grafica}</button><button type="button" data-chart-mode="table" aria-pressed="false">{x.queHace.metricas.tabla}</button></span></span>
           </div>
-          <svg viewBox="0 0 560 250" role="img" aria-label={x.queHace.metricas.aria}>
+          <svg data-chart-view="chart" viewBox="0 0 560 250" role="img" aria-label={x.queHace.metricas.aria}>
             <g class="grid"><line x1="34" x2="496" y1="224.0" y2="224.0"/><line x1="34" x2="496" y1="170.5" y2="170.5"/><line x1="34" x2="496" y1="117.0" y2="117.0"/><line x1="34" x2="496" y1="63.5" y2="63.5"/><line x1="34" x2="496" y1="10.0" y2="10.0"/></g>
             <text x="26" y="228.0" text-anchor="end">0</text><text x="26" y="174.5" text-anchor="end">10</text><text x="26" y="121.0" text-anchor="end">20</text><text x="26" y="67.5" text-anchor="end">30</text><text x="26" y="14.0" text-anchor="end">40</text>
             {x.queHace.metricas.ejes.map((e, i) => <text x={34 + i * 115.5} y="244" text-anchor="middle">{e}</text>)}
@@ -269,17 +303,35 @@ const ICONO_HECHO = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><p
             <text x="502.0" y="218.0">{x.queHace.metricas.ideal}</text>
             <g class="tip"><line x1="314.5" x2="314.5" y1="10" y2="224.0" stroke="var(--text)" stroke-width="1" stroke-dasharray="2 3"/><circle cx="314.5" cy="111.65" r="5" fill="var(--accent)" stroke="var(--surface-1)" stroke-width="2"/><g transform="translate(164.5 37.65)"><rect width="136" height="56" rx="10" fill="var(--text)"/><text x="12" y="20" style="fill:var(--bg);font-weight:700">{x.queHace.metricas.tip1}</text><text x="12" y="40" style="fill:var(--bg)">{x.queHace.metricas.tip2}</text></g></g>
           </svg>
+          <table class="qh-table qh-metric-table" data-chart-view="table" hidden>
+            <thead>
+              <tr>{x.queHace.metricas.tablaCols.map((c) => <th>{c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {x.queHace.metricas.tablaFilas.map(([fecha, real, ideal]) => (
+                <tr><td>{fecha}</td><td class="num">{real}</td><td class="num">{ideal}</td></tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </article>
   </section>
 
-  <section class="placa">
+  <section class="placa" id="ficha">
     <Fragment set:html={FIGURAS.placa} />
     <h2>{x.ficha.titulo}</h2>
     <table class="datasheet">
       {x.ficha.filas.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}
     </table>
+    <div class="placa-install" id="instalar">
+      <div class="placa-install-head">
+        <strong>{x.ficha.arranqueTitulo}</strong>
+        <button type="button" class="btn btn-sm placa-copy" data-copy={x.ficha.arranqueComando} data-copied={x.ficha.copiado}>{x.ficha.copiar}</button>
+      </div>
+      <pre class="mono"><code>{x.ficha.arranqueComando}</code></pre>
+      <p class="placa-install-foot"><a class="link" href={DOCS}>{lang === 'es' ? 'Guía de autoalojamiento y arquitectura' : 'Self-hosting and architecture guide'}</a> · <a class="link" href={INSTALAR} target="_blank" rel="noopener noreferrer">{x.ficha.guia}</a></p>
+    </div>
   </section>
 
   <section class="site-section" id="cambios">
@@ -329,3 +381,36 @@ const ICONO_HECHO = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><p
     .portada .site-head :global(.ts) { display: none; }
   }
 </style>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-chart-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-chart-mode');
+        var card = btn.closest('.chart');
+        if (!card) return;
+        card.querySelectorAll('[data-chart-mode]').forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        card.querySelectorAll('[data-chart-view]').forEach(function (el) {
+          el.hidden = el.getAttribute('data-chart-view') !== mode;
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        if (!text || !navigator.clipboard) return;
+        var original = btn.textContent;
+        var copied = btn.getAttribute('data-copied') || original;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = copied;
+          setTimeout(function () {
+            btn.textContent = original;
+          }, 1800);
+        }).catch(function () {});
+      });
+    });
+  })();
+</script>

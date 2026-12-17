@@ -1,0 +1,12 @@
+---
+import Docs from '../components/landing/Docs.astro';
+import PublicLayout from '../layouts/PublicLayout.astro';
+import { ALTERNATIVAS_DOCS, textosDocs } from '../components/landing/textosDocs';
+
+const lang = Astro.locals.lang || 'en';
+const meta = textosDocs(lang).meta;
+---
+
+<PublicLayout title={meta.title} description={meta.desc} canonicalPath="/docs" alternates={ALTERNATIVAS_DOCS}>
+  <Docs />
+</PublicLayout>

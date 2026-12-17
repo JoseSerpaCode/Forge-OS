@@ -42,14 +42,14 @@ const EN_E = {
 
 const es = {
   meta: {
-    title: 'Forge OS — tablero, notas y archivos en un servidor tuyo',
-    desc: 'Tablero con sprints opcionales, notas por bloques y archivos en tu Drive. Un proceso de Node y un archivo de SQLite. Software libre.',
+    title: 'Forge OS — tablero, notas, tablas y archivos en un servidor tuyo',
+    desc: 'Tablero con sprints opcionales, notas por bloques, tablas tipo Airtable y archivos en tu Drive. Un proceso de Node y un archivo de SQLite. Software libre.',
   },
-  nav: { cambios: 'Cambios', codigo: 'Código', entrar: 'Entrar', crear: 'Crear cuenta', abrir: 'Abrir Forge OS', tema: 'Cambiar entre tema claro y oscuro' },
+  nav: { queHace: 'Qué hace', cambios: 'Cambios', codigo: 'Código', entrar: 'Entrar', crear: 'Crear cuenta', abrir: 'Abrir Forge OS', tema: 'Cambiar entre tema claro y oscuro' },
   hero: {
     l1: 'Tablero,', l2: 'notas', l3: 'y archivos', l4: 'en un servidor tuyo.',
     col: 'En curso', nota: 'Arquitectura general', archivo: 'factura.pdf',
-    texto: 'Un tablero con sprints si los quieres, notas por bloques y archivos que se guardan en tu Drive. Todo en un proceso de Node y un archivo de SQLite. Software libre, sin cuotas por persona.',
+    texto: 'Un tablero con sprints si los quieres, notas por bloques, tablas editables y archivos en tu Drive. Todo en un proceso de Node y un archivo de SQLite. Software libre, sin cuotas por persona.',
     probar: 'Probar sin cuenta',
     instalar: 'Instalarlo',
     aviso: 'Crea un espacio temporal que dura 30 días. Si luego te registras, te lo llevas.',
@@ -70,10 +70,10 @@ const es = {
   },
   queHace: {
     titulo: 'Qué hace',
-    entrada: 'Cuatro piezas en un solo proceso de Node. Lo que se enseña aquí son las mismas piezas de la aplicación.',
+    entrada: 'Cinco piezas en un solo proceso de Node. Lo que se enseña aquí son las mismas piezas de la aplicación.',
     tablero: {
       nombre: 'Tablero',
-      texto: 'Cuatro columnas, sprints si el equipo los usa y un reloj por tarea que corre en el servidor. Se para solo al pasar a revisión o a «Hecho»: cerrar el portátil no pierde la hora.',
+      texto: 'Cuatro columnas, alta rápida con la tecla C (#etiqueta, !1, [[nota]], @persona), sprints si el equipo los usa y un reloj por tarea que corre en el servidor y se para al pasar a revisión o a «Hecho».',
       cifras: [
         ['4', 'columnas: por hacer, en curso, en revisión y hecho.'],
         ['1', 'reloj por tarea; corre en el servidor, no en tu pestaña.'],
@@ -97,6 +97,23 @@ const es = {
       mencion: 'Menciona a alguien',
       contactos: [['Lucía Gómez', 'Contacto'], ['Lucas Pérez', 'Contacto']],
       vuelta: 'La etiqueta «API» es la misma en la nota, en la tarea y en el archivo: filtrando por ella salen los tres.',
+    },
+    tablas: {
+      nombre: 'Tablas',
+      texto: 'Tablas dinámicas creadas desde la interfaz, con una plantilla o importadas desde Excel o CSV. Incluyen columna de tipo archivo apuntando a los archivos del espacio.',
+      cifras: [
+        ['CSV / XLSX', 'importa una hoja de cálculo y queda como tabla editable.'],
+        ['Archivo', 'columna enlazada a los archivos del espacio, sin duplicarlos.'],
+        ['1 SQLite', 'los registros viven en el mismo archivo que las tareas y las notas.'],
+      ],
+      tablaNombre: 'Proveedores y licencias',
+      importado: 'Importado desde CSV · 3 filas',
+      cols: ['Concepto', 'Periodicidad', 'Importe', 'Soporte'],
+      filas: [
+        ['VM e2-micro GCP', 'Mensual', '0,00 €', 'factura-gcp.pdf'],
+        ['Dominio .online', 'Anual', '12,00 €', 'renovacion-dns.pdf'],
+        ['Copia en Drive', 'Diaria', '0,00 €', 'backup-oct.tar.gz'],
+      ],
     },
     archivos: {
       nombre: 'Archivos',
@@ -126,6 +143,15 @@ const es = {
       aria: 'Avance del sprint 14: quedan 14 de 40 puntos con 4 días por delante; la línea ideal marcaría unos 6.',
       ejes: ['26 sep', '3 oct', '10 oct', '17 oct', '23 oct'],
       tip1: '13 oct · 21 pts', tip2: 'ideal 15,7 · +5,3',
+      tablaCols: ['Fecha', 'Real (pts)', 'Ideal (pts)'],
+      tablaFilas: [
+        ['26 sep', '40', '40,0'],
+        ['3 oct', '33', '30,0'],
+        ['10 oct', '24', '20,0'],
+        ['13 oct', '21', '15,7'],
+        ['17 oct', '18', '10,0'],
+        ['23 oct (prev.)', '14', '0,0'],
+      ],
     },
   },
   ficha: {
@@ -136,7 +162,14 @@ const es = {
       ['Requisitos', 'Node 22.12 o superior. Funciona en una e2-micro de Google Cloud.'],
       ['Personas', 'Sin límite por espacio.'],
       ['Terceros', 'Ninguno en la página. Google o GitHub solo si entras con su cuenta; Drive, solo si lo conectas.'],
+      ['Encaja bien', 'Equipos pequeños, proyectos técnicos o gestión personal que buscan tareas, notas, tablas y archivos en un solo servidor.'],
+      ['No es para', 'Organizaciones con cientos de usuarios simultáneos o flujos complejos tipo Jira; SQLite prioriza la simplicidad sobre la escritura masiva distribuida.'],
     ],
+    arranqueTitulo: 'Arranque en tu servidor',
+    arranqueComando: 'git clone https://github.com/JoseSerpaCode/Forge-OS.git\ncd Forge-OS && npm ci && npm run build\nnode server.mjs',
+    copiar: 'Copiar',
+    copiado: 'Copiado',
+    guia: 'Guía completa de despliegue (systemd, Caddy y Drive)',
   },
   cambios: { titulo: 'Cambios recientes', todos: 'Ver todos los cambios' },
   final: {
@@ -151,14 +184,14 @@ type Textos = typeof es;
 
 const en: Textos = {
   meta: {
-    title: 'Forge OS — board, notes and files on a server of your own',
-    desc: 'A board with optional sprints, block notes and files in your Drive. One Node process and one SQLite file. Free software.',
+    title: 'Forge OS — board, notes, tables and files on a server of your own',
+    desc: 'A board with optional sprints, block notes, Airtable-style tables and files in your Drive. One Node process and one SQLite file. Free software.',
   },
-  nav: { cambios: 'Changes', codigo: 'Code', entrar: 'Sign in', crear: 'Create account', abrir: 'Open Forge OS', tema: 'Switch between light and dark theme' },
+  nav: { queHace: 'What it does', cambios: 'Changes', codigo: 'Code', entrar: 'Sign in', crear: 'Create account', abrir: 'Open Forge OS', tema: 'Switch between light and dark theme' },
   hero: {
     l1: 'Board,', l2: 'notes', l3: 'and files', l4: 'on a server of yours.',
     col: 'In progress', nota: 'System overview', archivo: 'invoice.pdf',
-    texto: 'A board with sprints if you want them, block notes, and files that live in your Drive. All of it in one Node process and one SQLite file. Free software, no per-seat fees.',
+    texto: 'A board with sprints if you want them, block notes, editable tables, and files that live in your Drive. All of it in one Node process and one SQLite file. Free software, no per-seat fees.',
     probar: 'Try it without an account',
     instalar: 'Install it',
     aviso: 'Creates a temporary workspace that lasts 30 days. If you sign up later, you keep it.',
@@ -179,10 +212,10 @@ const en: Textos = {
   },
   queHace: {
     titulo: 'What it does',
-    entrada: 'Four pieces in a single Node process. What you see here are the same pieces the app uses.',
+    entrada: 'Five pieces in a single Node process. What you see here are the same pieces the app uses.',
     tablero: {
       nombre: 'Board',
-      texto: 'Four columns, sprints if the team uses them, and a timer per task that runs on the server. It stops on its own at review or “Done”: closing the laptop loses nothing.',
+      texto: 'Four columns, quick add with C (#label, !1, [[note]], @person), sprints if the team uses them, and a server-side timer per task that stops on its own at review or “Done”.',
       cifras: [
         ['4', 'columns: to do, in progress, in review and done.'],
         ['1', 'timer per task; it runs on the server, not in your tab.'],
@@ -206,6 +239,23 @@ const en: Textos = {
       mencion: 'Mention someone',
       contactos: [['Lucía Gómez', 'Contact'], ['Lucas Pérez', 'Contact']],
       vuelta: 'The “API” label is the same on the note, the task and the file: filter by it and all three show up.',
+    },
+    tablas: {
+      nombre: 'Tables',
+      texto: 'Dynamic tables built from the UI, from a template, or imported from Excel and CSV. Includes a file column linked directly to your workspace files.',
+      cifras: [
+        ['CSV / XLSX', 'import a spreadsheet and edit it as a structured table.'],
+        ['File col', 'links directly to workspace files without duplicating them.'],
+        ['1 SQLite', 'rows live in the same database file as tasks and notes.'],
+      ],
+      tablaNombre: 'Vendors & licenses',
+      importado: 'Imported from CSV · 3 rows',
+      cols: ['Item', 'Cycle', 'Cost', 'Attachment'],
+      filas: [
+        ['GCP e2-micro VM', 'Monthly', '$0.00', 'gcp-invoice.pdf'],
+        ['.online domain', 'Yearly', '$12.00', 'dns-renewal.pdf'],
+        ['Drive backup', 'Daily', '$0.00', 'backup-oct.tar.gz'],
+      ],
     },
     archivos: {
       nombre: 'Files',
@@ -235,6 +285,15 @@ const en: Textos = {
       aria: 'Sprint 14 progress: 14 of 40 points left with 4 days to go; the ideal line would be about 6.',
       ejes: ['Sep 26', 'Oct 3', 'Oct 10', 'Oct 17', 'Oct 23'],
       tip1: 'Oct 13 · 21 pts', tip2: 'ideal 15.7 · +5.3',
+      tablaCols: ['Date', 'Actual (pts)', 'Ideal (pts)'],
+      tablaFilas: [
+        ['Sep 26', '40', '40.0'],
+        ['Oct 3', '33', '30.0'],
+        ['Oct 10', '24', '20.0'],
+        ['Oct 13', '21', '15.7'],
+        ['Oct 17', '18', '10.0'],
+        ['Oct 23 (proj.)', '14', '0.0'],
+      ],
     },
   },
   ficha: {
@@ -245,7 +304,14 @@ const en: Textos = {
       ['Requirements', 'Node 22.12 or later. Runs on a Google Cloud e2-micro.'],
       ['People', 'No limit per workspace.'],
       ['Third parties', 'None on the page. Google or GitHub only if you sign in with them; Drive, only if you connect it.'],
+      ['Built for', 'Small teams, technical projects, or personal setups that want tasks, notes, tables, and files on one server.'],
+      ['Not for', 'Organizations with hundreds of concurrent writers or complex Jira workflows; SQLite favors simplicity over distributed write scaling.'],
     ],
+    arranqueTitulo: 'Run on your own server',
+    arranqueComando: 'git clone https://github.com/JoseSerpaCode/Forge-OS.git\ncd Forge-OS && npm ci && npm run build\nnode server.mjs',
+    copiar: 'Copy',
+    copiado: 'Copied',
+    guia: 'Full deployment guide (systemd, Caddy, and Drive)',
   },
   cambios: { titulo: 'Recent changes', todos: 'See every change' },
   final: {

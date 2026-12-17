@@ -1,0 +1,135 @@
+---
+import '../../styles/portada.css';
+import pkg from '../../../package.json';
+import LangSwitch from '../i18n/LangSwitch.astro';
+import ThemeSwitch from '../i18n/ThemeSwitch.astro';
+import { textosDocs } from './textosDocs';
+
+const lang = Astro.locals.lang || 'en';
+const x = textosDocs(lang);
+const signedIn = Boolean(Astro.locals.user);
+
+const REPO = 'https://github.com/JoseSerpaCode/Forge-OS';
+const DEPLOY_MD = `${REPO}/blob/main/deploy/README.md`;
+const HOME = lang === 'es' ? '/es' : '/';
+const LOGO = '<svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 59V53H10V27A22 22 0 0 1 54 27V53H58V59ZM21 53V32A11 11 0 0 1 43 32V53Z"/><path fill="var(--brand-orange)" d="M21 53V45A11 8 0 0 1 43 45V53Z"/></svg>';
+---
+
+<div class="portada">
+  <div class="site">
+    <header class="site-head">
+      <a href={HOME} aria-label="Forge OS"><span class="brand"><Fragment set:html={LOGO} /><span class="brand-word">Forge OS</span></span></a>
+      <nav>
+        <a class="btn btn-ghost hide-sm" href={HOME}>{x.nav.portada}</a>
+        <a class="btn btn-ghost hide-sm" href={`${HOME}#cambios`}>{x.nav.cambios}</a>
+        <a class="btn btn-ghost hide-sm" href={REPO} target="_blank" rel="noopener noreferrer">{x.nav.codigo}</a>
+        <LangSwitch />
+        <ThemeSwitch />
+        {signedIn ? (
+          <a class="btn btn-primary" href="/">{x.nav.abrir}</a>
+        ) : (
+          <>
+            <a class="btn btn-ghost" href="/login">{x.nav.entrar}</a>
+            <a class="btn btn-primary" href="/register">{x.nav.crear}</a>
+          </>
+        )}
+      </nav>
+    </header>
+
+    <main class="docs-main">
+      <header class="docs-hero">
+        <h1>{x.hero.titulo}</h1>
+        <p class="docs-lead">{x.hero.entrada}</p>
+        <div class="docs-links">
+          <a class="btn btn-secondary" href={HOME}>{x.hero.volver}</a>
+          <a class="link" href={DEPLOY_MD} target="_blank" rel="noopener noreferrer">{x.hero.repo}</a>
+        </div>
+      </header>
+
+      <div class="docs-sections">
+        {x.secciones.map((s) => (
+          <section class="docs-section" id={s.id}>
+            <h2>{s.titulo}</h2>
+            <p>{s.texto}</p>
+            {s.codigo && <pre class="docs-code mono"><code>{s.codigo}</code></pre>}
+          </section>
+        ))}
+      </div>
+
+      <section class="placa">
+        <h2>{x.comparativa.titulo}</h2>
+        <table class="datasheet">
+          {x.comparativa.filas.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}
+        </table>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <span class="brand"><Fragment set:html={LOGO.replace(/26/g, '20')} /><span class="brand-word">Forge OS</span></span>
+      <span>MIT</span>
+      <span style="margin-left:auto">v{pkg.version}</span>
+    </footer>
+  </div>
+</div>
+
+<style>
+  .docs-main {
+    padding-block: clamp(32px, 5vw, 56px);
+    max-width: 78ch;
+  }
+  .docs-hero {
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--forge-border);
+  }
+  .docs-hero h1 {
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .docs-lead {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--forge-muted);
+    max-width: 62ch;
+    margin-bottom: 18px;
+  }
+  .docs-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .docs-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-block: 32px;
+  }
+  .docs-section h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .docs-section p {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--forge-muted);
+    max-width: 65ch;
+  }
+  .docs-code {
+    margin: 14px 0 0;
+    padding: 14px 16px;
+    background: var(--forge-panel);
+    border: 1px solid var(--forge-border-strong);
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+  .portada .brand-word { white-space: nowrap; }
+  @media (max-width: 420px) {
+    .portada .site-head :global(.ts) { display: none; }
+  }
+</style>

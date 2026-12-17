@@ -1421,6 +1421,28 @@
     }
     .qh-metrics { padding-top: clamp(56px, 6vw, 92px); }
 
+    /* Tablas dinámicas */
+    .qh-tables { align-items: stretch; }
+    .qh-table-wrap { width: 100%; overflow-x: auto; padding: 18px 20px; }
+    .qh-table-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .qh-table-head strong { font-size: var(--t-16); font-weight: 700; }
+    .qh-table { width: 100%; border-collapse: collapse; font-size: var(--t-13); font-variant-numeric: tabular-nums; }
+    .qh-table th, .qh-table td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    .qh-table th { font-size: var(--t-12); font-weight: 600; color: var(--muted); }
+    .qh-table tbody tr:last-child td { border-bottom: 0; }
+    .qh-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .qh-metric-table { margin-top: 8px; }
+
+    /* Arranque rápido en la placa técnica */
+    .placa-install { margin-top: 28px; padding-top: 22px; border-top: 1px solid color-mix(in srgb, var(--bg) 20%, var(--text)); }
+    .placa-install-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .placa-install-head strong { font-size: var(--t-14); font-weight: 650; }
+    .placa-copy { background: color-mix(in srgb, var(--bg) 14%, var(--text)); color: var(--bg); border: 1px solid color-mix(in srgb, var(--bg) 28%, var(--text)); }
+    .placa-copy:hover { background: color-mix(in srgb, var(--bg) 22%, var(--text)); }
+    .placa-install pre { margin: 0; padding: 14px 16px; border-radius: var(--r); background: color-mix(in srgb, var(--bg) 10%, var(--text)); border: 1px solid color-mix(in srgb, var(--bg) 20%, var(--text)); overflow-x: auto; font-size: var(--t-13); line-height: 1.55; }
+    .placa-install-foot { margin-top: 12px; font-size: var(--t-13); color: color-mix(in srgb, var(--bg) 78%, var(--text)); }
+    .placa-install-foot .link { color: var(--bg); text-decoration: underline; text-underline-offset: 3px; }
+
   }
   :root[data-theme='dark'] .portada {
     --accent-inverse: #A63C00;
