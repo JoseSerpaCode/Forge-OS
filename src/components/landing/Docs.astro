@@ -11,7 +11,7 @@ const signedIn = Boolean(Astro.locals.user);
 
 const REPO = 'https://github.com/JoseSerpaCode/Forge-OS';
 const DEPLOY_MD = `${REPO}/blob/main/deploy/README.md`;
-const HOME = lang === 'es' ? '/es' : '/';
+const HOME = signedIn ? '/welcome' : lang === 'es' ? '/es' : '/';
 const COMPARE = lang === 'es' ? '/es/comparativa' : '/compare';
 const LOGO = '<svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 59V53H10V27A22 22 0 0 1 54 27V53H58V59ZM21 53V32A11 11 0 0 1 43 32V53Z"/><path fill="var(--brand-orange)" d="M21 53V45A11 8 0 0 1 43 45V53Z"/></svg>';
 ---

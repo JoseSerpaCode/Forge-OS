@@ -52,7 +52,7 @@ const ICONO_HECHO = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><p
 <div class="portada">
 <div class="site">
   <header class="site-head">
-    <a href="/" aria-label="Forge OS"><span class="brand"><Fragment set:html={LOGO} /><span class="brand-word">Forge OS</span></span></a>
+    <a href={signedIn ? '/welcome' : '/'} aria-label="Forge OS"><span class="brand"><Fragment set:html={LOGO} /><span class="brand-word">Forge OS</span></span></a>
     <nav>
       <a class="btn btn-ghost hide-sm" href="#que-hace">{x.nav.queHace}</a>
       <a class="btn btn-ghost hide-sm" href={COMPARE}>{lang === 'es' ? 'Comparativa' : 'Compare'}</a>
