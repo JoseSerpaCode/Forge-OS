@@ -71,14 +71,14 @@ const es = {
   },
   queHace: {
     titulo: 'Qué hace',
-    entrada: 'Cinco piezas en un solo proceso de Node. Lo que se enseña aquí son las mismas piezas de la aplicación.',
+    entrada: 'Tareas, apuntes, tablas y archivos comparten el mismo espacio y las mismas etiquetas, en lugar de vivir aislados en herramientas distintas.',
     tablero: {
       nombre: 'Tablero',
-      texto: 'Cuatro columnas, alta rápida con la tecla C (#etiqueta, !1, [[nota]], @persona), sprints si el equipo los usa y un reloj por tarea que corre en el servidor y se para al pasar a revisión o a «Hecho».',
+      texto: 'Organiza tareas en cuatro columnas, crea tarjetas al vuelo con la tecla C y activa sprints o puntos solo en los espacios donde los necesites.',
       cifras: [
-        ['4', 'columnas: por hacer, en curso, en revisión y hecho.'],
-        ['1', 'reloj por tarea; corre en el servidor, no en tu pestaña.'],
-        ['0 h', 'perdidas por cerrar el portátil.'],
+        ['Tecla C', 'alta rápida con fecha, #etiqueta, !1 prioridad, [[nota]] y @persona.'],
+        ['Sprints', 'opcionales por espacio; al apagarlos se ocultan sin borrar datos.'],
+        ['Reloj', 'corre en el servidor y se para solo al pasar a revisión o a «Hecho».'],
       ],
       aviso: 'Movida a «Hecho». El reloj se paró.',
       deshacer: 'Deshacer',
@@ -214,14 +214,14 @@ const en: Textos = {
   },
   queHace: {
     titulo: 'What it does',
-    entrada: 'Five pieces in a single Node process. What you see here are the same pieces the app uses.',
+    entrada: 'Tasks, notes, tables, and files share the same workspace and labels instead of living isolated across separate apps.',
     tablero: {
       nombre: 'Board',
-      texto: 'Four columns, quick add with C (#label, !1, [[note]], @person), sprints if the team uses them, and a server-side timer per task that stops on its own at review or “Done”.',
+      texto: 'Track work across four columns, create cards from anywhere with C, and turn sprints or story points on only in workspaces that need them.',
       cifras: [
-        ['4', 'columns: to do, in progress, in review and done.'],
-        ['1', 'timer per task; it runs on the server, not in your tab.'],
-        ['0 h', 'lost by closing the laptop.'],
+        ['Press C', 'quick add with due date, #label, !1 priority, [[note]], and @person.'],
+        ['Sprints', 'optional per workspace; turning them off hides them without losing data.'],
+        ['Timer', 'runs on the server and stops automatically at review or “Done”.'],
       ],
       aviso: 'Moved to “Done”. The timer stopped.',
       deshacer: 'Undo',
