@@ -64,9 +64,9 @@ const es = {
     enMarcha: 'En marcha',
     parar: 'Parar',
     notas: [
-      'El reloj corre en el servidor: cerrar el portátil no pierde la hora, y se para solo al pasar a revisión o a «Hecho».',
-      'Las tarjetas se arrastran entre columnas. En el móvil, donde arrastrar no funciona, se mueven con un selector.',
-      'Lo que vence hoy se marca en rojo en la propia tarjeta, sin abrirla.',
+      'Cronómetro integrado por tarea: sigue corriendo aunque cierres la pestaña y se para al terminarla.',
+      'Mueve tarjetas entre columnas arrastrando en escritorio o con un toque desde el móvil.',
+      'Vencimientos y etiquetas visibles sin abrir la tarjeta, con sus notas y archivos enlazados.',
     ],
   },
   queHace: {
@@ -207,9 +207,9 @@ const en: Textos = {
     enMarcha: 'Running',
     parar: 'Stop',
     notas: [
-      'The timer runs on the server: closing the laptop loses nothing, and it stops on its own when the task moves to review or “Done”.',
-      'Cards drag between columns. On a phone, where dragging doesn’t work, you move them with a picker.',
-      'Anything due today is marked red on the card itself, without opening it.',
+      'Built-in task timer: keeps running if you close the tab and stops when the task is finished.',
+      'Move cards across columns by dragging on desktop or with one tap on mobile.',
+      'Due dates and labels stay visible on the card, with linked notes and files inside.',
     ],
   },
   queHace: {
