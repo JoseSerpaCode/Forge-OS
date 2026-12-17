@@ -4,7 +4,7 @@
 
 <img width="90px" src="./public/forge-icon.svg" alt="Forge OS" />
 
-## Forge OS • Espacio de trabajo multi-inquilino autoalojado
+## Forge OS • Tablero, notas, tablas y archivos en un solo espacio
 
 [![Version][version-shield]][version-url]
 [![CI][ci-shield]][ci-url]
@@ -18,7 +18,7 @@ archivo SQLite: sin framework en el cliente, sin servidor de base de datos y sin
 depender de nada externo. Entrar con Google o GitHub, Google Drive y los avisos
 Web Push son opcionales y solo se activan si se configuran.
 
-[Instancia en producción](https://forge-os.online) · [Reportar un fallo](https://github.com/JoseSerpaCode/Forge-OS/issues) · [Sugerir una función](https://github.com/JoseSerpaCode/Forge-OS/issues) · [Changelog](./CHANGELOG.md)
+**[Probar demo en vivo sin cuenta](https://forge-os.online/es)** · [Guía de autoalojamiento](https://forge-os.online/es/docs) · [Comparativa](https://forge-os.online/es/comparativa) · [Reportar un fallo](https://github.com/JoseSerpaCode/Forge-OS/issues) · [Sugerir una función](https://github.com/JoseSerpaCode/Forge-OS/issues) · [Changelog](./CHANGELOG.md)
 
 [English](./README.md) · **Español**
 

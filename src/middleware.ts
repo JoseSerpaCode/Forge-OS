@@ -42,6 +42,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
     '/es',
     '/docs',
     '/es/docs',
+    '/compare',
+    '/es/comparativa',
     '/welcome',
     // Los dos archivos que un buscador pide antes que ninguna página. Sin
     // ellos aquí, el middleware los redirigía y Google recibía un 302 en vez

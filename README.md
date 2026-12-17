@@ -4,7 +4,7 @@
 
 <img width="90px" src="./public/forge-icon.svg" alt="Forge OS" />
 
-## Forge OS • Self-hosted multi-tenant workspace
+## Forge OS • Kanban, notes, tables and files in one workspace
 
 [![Version][version-shield]][version-url]
 [![CI][ci-shield]][ci-url]
@@ -18,7 +18,7 @@ client-side framework, no database server, and nothing external required —
 Google and GitHub sign-in, Google Drive and Web Push are optional and switch on
 only when configured.
 
-[Live instance](https://forge-os.online) · [Report a bug](https://github.com/JoseSerpaCode/Forge-OS/issues) · [Request a feature](https://github.com/JoseSerpaCode/Forge-OS/issues) · [Changelog](./CHANGELOG.md)
+**[Try live demo without an account](https://forge-os.online)** · [Self-hosting guide](https://forge-os.online/docs) · [Comparison](https://forge-os.online/compare) · [Report a bug](https://github.com/JoseSerpaCode/Forge-OS/issues) · [Request a feature](https://github.com/JoseSerpaCode/Forge-OS/issues) · [Changelog](./CHANGELOG.md)
 
 **English** · [Español](./README.es.md)
 

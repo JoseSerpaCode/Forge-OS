@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { ALTERNATIVAS_PORTADA } from '../components/landing/textosPortada';
 import { ALTERNATIVAS_DOCS } from '../components/landing/textosDocs';
+import { ALTERNATIVAS_COMPARE } from '../components/landing/textosCompare';
 
 /**
  * Sitemap de las páginas públicas.
@@ -21,6 +22,8 @@ const PAGES: Entry[] = [
   { path: '/es', changefreq: 'weekly', priority: '1.0' },
   { path: '/docs', changefreq: 'monthly', priority: '0.8' },
   { path: '/es/docs', changefreq: 'monthly', priority: '0.8' },
+  { path: '/compare', changefreq: 'monthly', priority: '0.8' },
+  { path: '/es/comparativa', changefreq: 'monthly', priority: '0.8' },
   { path: '/login', changefreq: 'monthly', priority: '0.3' },
   { path: '/register', changefreq: 'monthly', priority: '0.5' },
 ];
@@ -36,15 +39,17 @@ export const GET: APIRoute = ({ site, url }) => {
     list.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${base}${a.path}"/>`).join('\n');
   const portada = new Set(ALTERNATIVAS_PORTADA.map((a) => a.path));
   const docs = new Set(ALTERNATIVAS_DOCS.map((a) => a.path));
+  const compare = new Set(ALTERNATIVAS_COMPARE.map((a) => a.path));
   const altPortada = formatAlternates(ALTERNATIVAS_PORTADA);
   const altDocs = formatAlternates(ALTERNATIVAS_DOCS);
+  const altCompare = formatAlternates(ALTERNATIVAS_COMPARE);
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${PAGES.map(
   (p) => `  <url>
     <loc>${base}${p.path}</loc>
-${portada.has(p.path) ? `${altPortada}\n` : ''}${docs.has(p.path) ? `${altDocs}\n` : ''}    <changefreq>${p.changefreq}</changefreq>
+${portada.has(p.path) ? `${altPortada}\n` : ''}${docs.has(p.path) ? `${altDocs}\n` : ''}${compare.has(p.path) ? `${altCompare}\n` : ''}    <changefreq>${p.changefreq}</changefreq>
     <priority>${p.priority}</priority>
   </url>`
 ).join('\n')}

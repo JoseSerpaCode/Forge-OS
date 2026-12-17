@@ -30,6 +30,7 @@ const isGuest = user?.is_guest === 1;
 const REPO = 'https://github.com/JoseSerpaCode/Forge-OS';
 const INSTALAR = `${REPO}/blob/main/deploy/README.md`;
 const DOCS = lang === 'es' ? '/es/docs' : '/docs';
+const COMPARE = lang === 'es' ? '/es/comparativa' : '/compare';
 
 // Las novedades salen del CHANGELOG de verdad, incrustado al compilar.
 const cambios = parseChangelog(raw, 3);
@@ -54,6 +55,7 @@ const ICONO_HECHO = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><p
     <a href="/" aria-label="Forge OS"><span class="brand"><Fragment set:html={LOGO} /><span class="brand-word">Forge OS</span></span></a>
     <nav>
       <a class="btn btn-ghost hide-sm" href="#que-hace">{x.nav.queHace}</a>
+      <a class="btn btn-ghost hide-sm" href={COMPARE}>{lang === 'es' ? 'Comparativa' : 'Compare'}</a>
       <a class="btn btn-ghost hide-sm" href={DOCS}>{lang === 'es' ? 'Guía' : 'Docs'}</a>
       <a class="btn btn-ghost hide-sm" href="#cambios">{x.nav.cambios}</a>
       <a class="btn btn-ghost hide-sm" href={REPO} target="_blank" rel="noopener noreferrer">{x.nav.codigo}</a>
@@ -365,6 +367,8 @@ const ICONO_HECHO = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><p
   <footer class="site-foot">
     <span class="brand"><Fragment set:html={LOGO.replace(/26/g, '20')} /><span class="brand-word">Forge OS</span></span>
     <span>{x.pie.licencia}</span>
+    <a class="link" href={COMPARE}>{lang === 'es' ? 'Comparativa' : 'Compare'}</a>
+    <a class="link" href={DOCS}>{lang === 'es' ? 'Guía' : 'Docs'}</a>
     <span style="margin-left:auto;display:inline-flex;align-items:flex-end;gap:10px"><Fragment set:html={FIGURAS.foot} />v{pkg.version}</span>
   </footer>
 </div>

@@ -14,7 +14,7 @@ const GUEST_LIMIT_WINDOW_MS = 60 * 60 * 1000;
  * defensa contra los bots y pasa a ser lo que debería haber sido siempre: una
  * red de seguridad sobre una acción deliberada.
  */
-export const POST: APIRoute = async ({ request, cookies, redirect, clientAddress }) => {
+export const POST: APIRoute = async ({ request, cookies, redirect, clientAddress, locals }) => {
   const ip = getClientIp(request, clientAddress);
   const quota = checkRateLimit(`guest:${ip}`, {
     windowMs: GUEST_LIMIT_WINDOW_MS,
@@ -27,7 +27,7 @@ export const POST: APIRoute = async ({ request, cookies, redirect, clientAddress
     return redirect('/register?reason=guest_limit');
   }
 
-  const { sessionId, sysTag } = createGuestSession();
+  const { sessionId, sysTag } = createGuestSession(locals.lang || 'en');
 
   cookies.set('forge_session', sessionId, {
     path: '/',
@@ -37,5 +37,5 @@ export const POST: APIRoute = async ({ request, cookies, redirect, clientAddress
     maxAge: 60 * 60 * 24 * GUEST_LIFETIME_DAYS,
   });
 
-  return redirect(`/w/${sysTag}?welcome=guest`);
+  return redirect(`/w/${sysTag}/board?welcome=guest`);
 };

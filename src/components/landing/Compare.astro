@@ -1,0 +1,169 @@
+---
+import '../../styles/portada.css';
+import pkg from '../../../package.json';
+import LangSwitch from '../i18n/LangSwitch.astro';
+import ThemeSwitch from '../i18n/ThemeSwitch.astro';
+import { textosCompare } from './textosCompare';
+
+const lang = Astro.locals.lang || 'en';
+const x = textosCompare(lang);
+const signedIn = Boolean(Astro.locals.user);
+
+const REPO = 'https://github.com/JoseSerpaCode/Forge-OS';
+const HOME = lang === 'es' ? '/es' : '/';
+const DOCS = lang === 'es' ? '/es/docs' : '/docs';
+const LOGO = '<svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 59V53H10V27A22 22 0 0 1 54 27V53H58V59ZM21 53V32A11 11 0 0 1 43 32V53Z"/><path fill="var(--brand-orange)" d="M21 53V45A11 8 0 0 1 43 45V53Z"/></svg>';
+---
+
+<div class="portada">
+  <div class="site">
+    <header class="site-head">
+      <a href={HOME} aria-label="Forge OS"><span class="brand"><Fragment set:html={LOGO} /><span class="brand-word">Forge OS</span></span></a>
+      <nav>
+        <a class="btn btn-ghost hide-sm" href={HOME}>{x.nav.portada}</a>
+        <a class="btn btn-ghost hide-sm" href={DOCS}>{x.nav.guia}</a>
+        <a class="btn btn-ghost hide-sm" href={REPO} target="_blank" rel="noopener noreferrer">{x.nav.codigo}</a>
+        <LangSwitch />
+        <ThemeSwitch />
+        {signedIn ? (
+          <a class="btn btn-primary" href="/">{x.nav.abrir}</a>
+        ) : (
+          <>
+            <a class="btn btn-ghost" href="/login">{x.nav.entrar}</a>
+            <a class="btn btn-primary" href="/register">{x.nav.crear}</a>
+          </>
+        )}
+      </nav>
+    </header>
+
+    <main class="cmp-main">
+      <header class="cmp-hero">
+        <h1>{x.hero.titulo}</h1>
+        <p class="cmp-lead">{x.hero.entrada}</p>
+        <div class="cmp-actions">
+          {!signedIn && (
+            <form method="POST" action="/api/auth/guest">
+              <button type="submit" class="btn btn-primary">{x.hero.probar}</button>
+            </form>
+          )}
+          <a class="btn btn-secondary" href={HOME}>{x.hero.volver}</a>
+          <a class="link" href={DOCS}>{x.pie.docs}</a>
+        </div>
+      </header>
+
+      <section class="cmp-section">
+        <h2>{x.tabla.titulo}</h2>
+        <div class="cmp-table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>{x.tabla.cols.map((c) => <th>{c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {x.tabla.filas.map(([area, forge, saas, heavy]) => (
+                <tr>
+                  <th>{area}</th>
+                  <td>{forge}</td>
+                  <td>{saas}</td>
+                  <td>{heavy}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="placa">
+        <h2>{x.escenarios.titulo}</h2>
+        <table class="datasheet">
+          {x.escenarios.filas.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}
+        </table>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <span class="brand"><Fragment set:html={LOGO.replace(/26/g, '20')} /><span class="brand-word">Forge OS</span></span>
+      <span>MIT</span>
+      <span style="margin-left:auto">v{pkg.version}</span>
+    </footer>
+  </div>
+</div>
+
+<style>
+  .cmp-main {
+    padding-block: clamp(32px, 5vw, 56px);
+  }
+  .cmp-hero {
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--forge-border);
+    max-width: 78ch;
+  }
+  .cmp-hero h1 {
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .cmp-lead {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--forge-muted);
+    max-width: 65ch;
+    margin-bottom: 20px;
+  }
+  .cmp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .cmp-actions form {
+    display: contents;
+  }
+  .cmp-section {
+    padding-block: 36px;
+  }
+  .cmp-section h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .cmp-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--forge-border);
+    border-radius: 10px;
+    background: var(--forge-panel);
+  }
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .cmp-table th,
+  .cmp-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--forge-border);
+    text-align: left;
+    vertical-align: top;
+    min-width: 180px;
+  }
+  .cmp-table thead th {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--forge-muted);
+    background: var(--forge-surface-2);
+  }
+  .cmp-table tbody th {
+    font-weight: 650;
+    min-width: 160px;
+  }
+  .cmp-table tbody tr:last-child th,
+  .cmp-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .portada .brand-word { white-space: nowrap; }
+  @media (max-width: 420px) {
+    .portada .site-head :global(.ts) { display: none; }
+  }
+</style>

@@ -12,6 +12,7 @@ const signedIn = Boolean(Astro.locals.user);
 const REPO = 'https://github.com/JoseSerpaCode/Forge-OS';
 const DEPLOY_MD = `${REPO}/blob/main/deploy/README.md`;
 const HOME = lang === 'es' ? '/es' : '/';
+const COMPARE = lang === 'es' ? '/es/comparativa' : '/compare';
 const LOGO = '<svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 59V53H10V27A22 22 0 0 1 54 27V53H58V59ZM21 53V32A11 11 0 0 1 43 32V53Z"/><path fill="var(--brand-orange)" d="M21 53V45A11 8 0 0 1 43 45V53Z"/></svg>';
 ---
 
@@ -21,6 +22,7 @@ const LOGO = '<svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"
       <a href={HOME} aria-label="Forge OS"><span class="brand"><Fragment set:html={LOGO} /><span class="brand-word">Forge OS</span></span></a>
       <nav>
         <a class="btn btn-ghost hide-sm" href={HOME}>{x.nav.portada}</a>
+        <a class="btn btn-ghost hide-sm" href={COMPARE}>{lang === 'es' ? 'Comparativa' : 'Compare'}</a>
         <a class="btn btn-ghost hide-sm" href={`${HOME}#cambios`}>{x.nav.cambios}</a>
         <a class="btn btn-ghost hide-sm" href={REPO} target="_blank" rel="noopener noreferrer">{x.nav.codigo}</a>
         <LangSwitch />
@@ -67,6 +69,7 @@ const LOGO = '<svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"
     <footer class="site-foot">
       <span class="brand"><Fragment set:html={LOGO.replace(/26/g, '20')} /><span class="brand-word">Forge OS</span></span>
       <span>MIT</span>
+      <a class="link" href={COMPARE}>{lang === 'es' ? 'Comparativa' : 'Compare'}</a>
       <span style="margin-left:auto">v{pkg.version}</span>
     </footer>
   </div>

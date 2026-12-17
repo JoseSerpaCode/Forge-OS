@@ -1,0 +1,12 @@
+---
+import Compare from '../components/landing/Compare.astro';
+import PublicLayout from '../layouts/PublicLayout.astro';
+import { ALTERNATIVAS_COMPARE, textosCompare } from '../components/landing/textosCompare';
+
+const lang = Astro.locals.lang || 'en';
+const meta = textosCompare(lang).meta;
+---
+
+<PublicLayout title={meta.title} description={meta.desc} canonicalPath="/compare" alternates={ALTERNATIVAS_COMPARE}>
+  <Compare />
+</PublicLayout>

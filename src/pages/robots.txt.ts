@@ -23,6 +23,8 @@ Allow: /$
 Allow: /es$
 Allow: /docs$
 Allow: /es/docs$
+Allow: /compare$
+Allow: /es/comparativa$
 Allow: /login$
 Allow: /register$
 
