@@ -26,6 +26,6 @@ export const POST: APIRoute = async ({ request, params, locals }) => {
 
   } catch (e: any) {
     console.error('Accept Friend Error:', e);
-    return new Response(e.message, { status: 500 });
+    return new Response(JSON.stringify({ error: 'Internal Server Error' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
   }
 };

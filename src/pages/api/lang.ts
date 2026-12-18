@@ -20,6 +20,8 @@ export const POST: APIRoute = async ({ request, cookies, redirect, locals }) => 
     cookies.set('forge_lang', lang, {
       path: '/',
       httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
       maxAge: 60 * 60 * 24 * 365, // 1 year
     });
     // Con sesión, `/` es Inicio y no la portada: no hay a dónde cambiar.

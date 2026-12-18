@@ -1,30 +1,7 @@
 import type { APIRoute } from 'astro';
 import db from '../../../lib/db';
 import bcrypt from 'bcryptjs';
-import { validateUsername } from '../../../lib/accountValidation';
-
-// ── Shared validation helpers ────────────────────────────────────────────────
-// Centralised here so both /api/user/settings (main) and /api/users/profile
-// (legacy/convenience) apply the same rules.
-
-/** Validate and sanitise an image URL field (avatar or banner). */
-function validateImageUrl(value: unknown, fieldName: string, maxLen = 2048): string | Response {
-  if (typeof value !== 'string') return new Response(`Invalid ${fieldName} format`, { status: 400 });
-  if (value === '') return ''; // allow clearing
-  if (value.length > maxLen) return new Response(`${fieldName} URL too long (max ${maxLen} chars)`, { status: 400 });
-  if (
-    !value.startsWith('http://') &&
-    !value.startsWith('https://') &&
-    !value.startsWith('data:image/') &&
-    !value.startsWith('/api/storage/')
-  ) {
-    return new Response(`Invalid ${fieldName} source. Must be HTTP/S, data:image, or /api/storage/`, { status: 400 });
-  }
-  if (value.startsWith('data:image/svg+xml')) {
-    return new Response('SVG uploads are not permitted for security reasons', { status: 400 });
-  }
-  return value.trim();
-}
+import { validateImageUrl, validateUsername } from '../../../lib/accountValidation';
 
 export const POST: APIRoute = async ({ request, locals, cookies }) => {
   const user = locals.user!;
@@ -58,6 +35,9 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     // Poner la primera no necesita nada más que la sesión, que ya está validada
     // por el middleware: no hay ningún secreto anterior que proteger.
     if (new_password) {
+      if (user.is_guest === 1) {
+        return new Response('Guest accounts cannot set a password directly', { status: 403 });
+      }
       const dbUser = db.prepare('SELECT password_hash FROM users WHERE id = ?').get(user.id) as any;
       if (!dbUser) return new Response('Not Found', { status: 404 });
 
@@ -119,17 +99,17 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     // ── Avatar ──────────────────────────────────────────────────────────────
     if (avatar_url !== undefined) {
       const result = validateImageUrl(avatar_url, 'Avatar');
-      if (result instanceof Response) return result;
+      if (!result.ok) return new Response(result.error, { status: 400 });
       updateFields.push('avatar_url = ?');
-      values.push(result || null);
+      values.push(result.value || null);
     }
 
     // ── Banner ──────────────────────────────────────────────────────────────
     if (banner_url !== undefined) {
       const result = validateImageUrl(banner_url, 'Banner');
-      if (result instanceof Response) return result;
+      if (!result.ok) return new Response(result.error, { status: 400 });
       updateFields.push('banner_url = ?');
-      values.push(result || null);
+      values.push(result.value || null);
     }
 
     // ── Bio ─────────────────────────────────────────────────────────────────
@@ -212,10 +192,12 @@ export const POST: APIRoute = async ({ request, locals, cookies }) => {
     if (passwordCambiada) {
       const sesionActual = cookies.get('forge_session')?.value ?? '';
       db.prepare('DELETE FROM sessions WHERE user_id = ? AND id != ?').run(user.id, sesionActual);
+      (process.emit as any)('user_sessions_revoked', { userId: user.id, keepSessionId: sesionActual });
     }
 
     return new Response(JSON.stringify({ success: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
   } catch (err: any) {
-    return new Response(JSON.stringify({ error: err.message }), { status: 500, headers: { 'Content-Type': 'application/json' } });
+    console.error('[user/settings POST] Unhandled error:', err);
+    return new Response(JSON.stringify({ error: 'Internal Server Error' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
   }
 };

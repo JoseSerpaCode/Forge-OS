@@ -45,6 +45,7 @@ export const POST: APIRoute = async ({ request, locals, url }) => {
       headers: { 'Content-Type': res.headers.get('Content-Type') || 'application/json' },
     });
   } catch (err: any) {
-    return new Response(JSON.stringify({ error: err.message }), { status: 500 });
+    console.error('[users/profile POST] Unhandled error:', err);
+    return new Response(JSON.stringify({ error: 'Internal Server Error' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
   }
 };

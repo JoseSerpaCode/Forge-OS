@@ -141,13 +141,33 @@ function leerHoja(xml: string, compartidas: string[], fechas: Set<number>, desde
  * Lanza `Error('no_xlsx')` si el archivo no es un `.xlsx` (un `.xls` antiguo,
  * un zip cualquiera, uno con contraseña).
  */
+const MAX_UNZIP_BYTES = 20 * 1024 * 1024; // 20 MB tope descomprimido para evitar zip bombs
+
+function pathPosixNormalize(destino: string): string | null {
+  const limpio = destino.replace(/^\.\//, '');
+  if (!limpio || limpio.includes('\\')) return null;
+  const partes = limpio.split('/').filter(Boolean);
+  if (partes.some((p) => p === '..' || p === '.')) return null;
+  return destino.startsWith('/') ? `/${partes.join('/')}` : partes.join('/');
+}
+
 export function leerXlsx(datos: Uint8Array, maxFilas = 5000): Hoja[] {
   let zip: Record<string, Uint8Array>;
+  let acumulado = 0;
   try {
-    zip = unzipSync(datos, { filter: (f) => f.name.endsWith('.xml') || f.name.endsWith('.rels') });
+    zip = unzipSync(datos, {
+      filter: (f) => {
+        if (!f.name.endsWith('.xml') && !f.name.endsWith('.rels')) return false;
+        acumulado += f.originalSize || 0;
+        if (acumulado > MAX_UNZIP_BYTES) throw new Error('zip_too_large');
+        return true;
+      },
+    });
   } catch {
     throw new Error('no_xlsx');
   }
+  const totalReal = Object.values(zip).reduce((acc, buf) => acc + buf.byteLength, 0);
+  if (totalReal > MAX_UNZIP_BYTES) throw new Error('no_xlsx');
   const leer = (ruta: string) => (zip[ruta] ? strFromU8(zip[ruta]) : null);
   const libro = leer('xl/workbook.xml');
   if (!libro) throw new Error('no_xlsx');
@@ -168,7 +188,9 @@ export function leerXlsx(datos: Uint8Array, maxFilas = 5000): Hoja[] {
     const destino = rid ? destinos.get(rid) : undefined;
     if (!destino) continue;
     // «worksheets/sheet1.xml», relativo a `xl/`; o absoluto, «/xl/worksheets/…».
-    const ruta = destino.startsWith('/') ? destino.slice(1) : `xl/${destino.replace(/^\.\//, '')}`;
+    const normalizada = pathPosixNormalize(destino);
+    if (!normalizada) continue;
+    const ruta = normalizada.startsWith('/') ? normalizada.slice(1) : `xl/${normalizada}`;
     const xml = leer(ruta);
     if (!xml) continue;
     hojas.push({ nombre: atributo(m[1], 'name') ?? '', filas: leerHoja(xml, compartidas, fechas, desde1904, maxFilas) });

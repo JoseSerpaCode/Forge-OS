@@ -3,6 +3,7 @@ import db from '../../../lib/db';
 import fs from 'fs';
 import path from 'path';
 import { checkWorkspaceAccess } from '../../../lib/guard';
+import { STORAGE_DIR } from '../../../lib/storage';
 
 export const DELETE: APIRoute = async ({ params, locals }) => {
   const user = locals.user!;
@@ -36,9 +37,9 @@ export const DELETE: APIRoute = async ({ params, locals }) => {
       }
     }
 
-    // [C-5 FIX] Build a safe absolute path using basename only
+    // [C-5 FIX] Build a safe absolute path using basename only and configured STORAGE_DIR
     const safeFilename = path.basename(attachment.file_path.replace('/api/storage/', ''));
-    const absolutePath = path.join(process.cwd(), '.data', 'storage', safeFilename);
+    const absolutePath = path.join(STORAGE_DIR, safeFilename);
 
     try {
       fs.unlinkSync(absolutePath);

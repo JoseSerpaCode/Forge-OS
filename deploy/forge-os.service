@@ -9,6 +9,10 @@ Description=Forge OS
 Documentation=https://github.com/JoseSerpaCode/Forge-OS
 After=network-online.target
 Wants=network-online.target
+# Si falla 5 veces en 60s, deja de intentarlo: reiniciar en bucle una app rota
+# solo llena el disco de logs. En systemd moderno viven en [Unit], no [Service].
+StartLimitBurst=5
+StartLimitIntervalSec=60
 
 [Service]
 Type=simple
@@ -32,10 +36,6 @@ ExecStart=/usr/bin/node server.mjs
 
 Restart=always
 RestartSec=5
-# Si falla 5 veces en 60s, deja de intentarlo: reiniciar en bucle una app rota
-# solo llena el disco de logs.
-StartLimitBurst=5
-StartLimitIntervalSec=60
 
 # ── Endurecimiento ──────────────────────────────────────────────────────────
 # Todo el sistema de archivos en solo lectura salvo lo estrictamente necesario.

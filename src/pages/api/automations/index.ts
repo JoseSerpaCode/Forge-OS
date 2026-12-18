@@ -35,6 +35,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     return new Response(JSON.stringify({ id }), { status: 201 });
   } catch (err: any) {
-    return new Response(err.message, { status: 500 });
+    console.error('[automations POST] Unhandled error:', err);
+    return new Response('Internal Server Error', { status: 500 });
   }
 };

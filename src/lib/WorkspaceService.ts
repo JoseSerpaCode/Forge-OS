@@ -3,6 +3,7 @@ import { checkWorkspaceAccess } from '../lib/guard';
 import fs from 'fs/promises';
 import path from 'path';
 import { ApiError } from './errors';
+import { STORAGE_DIR } from './storage';
 
 export { ApiError } from './errors';
 
@@ -53,8 +54,8 @@ export class WorkspaceService {
     // After DB transaction commits, delete physical files
     for (const attachment of attachments) {
       if (attachment.file_path.startsWith('/api/storage/')) {
-        const fileName = attachment.file_path.replace('/api/storage/', '');
-        const fullPath = path.join(process.cwd(), '.data', 'storage', fileName);
+        const fileName = path.basename(attachment.file_path.replace('/api/storage/', ''));
+        const fullPath = path.join(STORAGE_DIR, fileName);
         try {
           await fs.unlink(fullPath);
         } catch (err: any) {

@@ -6,6 +6,7 @@ import path from 'path';
 import crypto from 'crypto';
 import { STORAGE_DIR } from '../../lib/storage';
 import { MAXIMO_ADJUNTO, TIPOS_ADJUNTO } from '../../lib/adjuntos';
+import { validarContenidoSubido } from '../../lib/magicBytes';
 
 export const POST: APIRoute = async ({ request, locals }) => {
   const user = locals.user!;
@@ -57,6 +58,15 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
   const buffer = Buffer.from(await file.arrayBuffer());
   const safeFilename = path.basename(file.name).replace(/[^a-zA-Z0-9.\-_]/g, '_');
+
+  const contenidoValido = validarContenidoSubido(buffer, file.type, safeFilename);
+  if (!contenidoValido.ok) {
+    return new Response(JSON.stringify({ error: contenidoValido.error }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
   const fileName = `${crypto.randomUUID()}-${safeFilename}`;
   
   // SECURE STORAGE: Store outside of the public/ directory to prevent unauthorized static access

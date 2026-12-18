@@ -81,6 +81,7 @@ export const PATCH: APIRoute = async ({ request, params, locals }) => {
 
     return new Response(JSON.stringify({ success: true }), { status: 200 });
   } catch (err: any) {
-    return new Response(err.message, { status: 500 });
+    console.error('[workspaces PATCH] Unhandled error:', err);
+    return new Response('Internal Server Error', { status: 500 });
   }
 };

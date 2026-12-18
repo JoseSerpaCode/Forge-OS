@@ -112,6 +112,7 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 
     return new Response(JSON.stringify({ id: entryId, payload: validPayload }), { status: 201, headers: { 'Content-Type': 'application/json' } });
   } catch (err: any) {
-    return new Response(err.message, { status: 500 });
+    console.error('[db entries POST] Unhandled error:', err);
+    return new Response('Internal Server Error', { status: 500 });
   }
 };

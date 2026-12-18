@@ -175,3 +175,36 @@ export function validateEmail(raw: unknown, { required = true } = {}): EmailErro
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
+
+/**
+ * Valida una URL de imagen de perfil (avatar o banner).
+ * Comprueba protocolo en minúsculas para impedir bypass con `data:image/SVG+XML`.
+ */
+export function validateImageUrl(
+  value: unknown,
+  fieldName: string,
+  maxLen = 2048
+): { ok: true; value: string } | { ok: false; error: string } {
+  if (typeof value !== 'string') return { ok: false, error: `Invalid ${fieldName} format` };
+  const trimmed = value.trim();
+  if (trimmed === '') return { ok: true, value: '' };
+  if (trimmed.length > maxLen) {
+    return { ok: false, error: `${fieldName} URL too long (max ${maxLen} chars)` };
+  }
+  const lower = trimmed.toLowerCase();
+  if (
+    !lower.startsWith('http://') &&
+    !lower.startsWith('https://') &&
+    !lower.startsWith('data:image/') &&
+    !trimmed.startsWith('/api/storage/')
+  ) {
+    return {
+      ok: false,
+      error: `Invalid ${fieldName} source. Must be HTTP/S, data:image, or /api/storage/`,
+    };
+  }
+  if (lower.startsWith('data:image/svg+xml')) {
+    return { ok: false, error: 'SVG uploads are not permitted for security reasons' };
+  }
+  return { ok: true, value: trimmed };
+}

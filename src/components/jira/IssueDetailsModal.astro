@@ -1153,7 +1153,7 @@ const t = useTranslations(lang);
     } catch (e) {
       console.error('[loadWorkLogs] Error:', e);
       const errMsg = e instanceof Error ? e.message : String(e);
-      container.innerHTML = `<div class="text-xs text-forge-error">Failed to load work logs: ${errMsg}</div>`;
+      container.innerHTML = `<div class="text-xs text-forge-error">Failed to load work logs: ${escaparHtml(errMsg)}</div>`;
     }
   };
 

@@ -48,9 +48,10 @@ export const POST: APIRoute = async ({ request, params, locals }) => {
     if (hasPendingInvite) return new Response('An invitation is already pending for this user', { status: 400 });
 
     // Rate limit: max 20 invites sent by this owner in the last 24 hours
+    const escapedUsername = String(user.username).replace(/[\\%_]/g, '\\$&');
     const recentInviteCount = db.prepare(
-      "SELECT COUNT(*) as count FROM notifications WHERE type = 'invite' AND created_at >= datetime('now', '-1 day') AND message LIKE ?"
-    ).get(`%${user.username} has invited%`) as any;
+      "SELECT COUNT(*) as count FROM notifications WHERE type = 'invite' AND created_at >= datetime('now', '-1 day') AND message LIKE ? ESCAPE '\\'"
+    ).get(`${escapedUsername} has invited%`) as any;
     if (recentInviteCount.count >= 20) {
       return new Response('Too many invitations sent today. Please try again tomorrow.', { status: 429 });
     }
